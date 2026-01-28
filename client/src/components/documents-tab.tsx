@@ -139,7 +139,7 @@ export function DocumentsTab({ youthId }: { youthId: string }) {
                     </Table>
                 </div>
                 <div className="mt-4 p-4 bg-muted/30 rounded-lg border border-dashed border-muted-foreground/20 text-center text-xs text-muted-foreground">
-                    <p>Storage Limit: Mock Capacity (10,000 documents simulated)</p>
+                    <p>Storage Limit: 10,000 GB</p>
                 </div>
             </CardContent>
         </Card>
