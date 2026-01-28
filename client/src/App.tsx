@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Login from "@/pages/login";
+import Signup from "@/pages/signup";
 import Dashboard from "@/pages/dashboard";
 import YouthList from "@/pages/youth-list";
 import YouthForm from "@/pages/youth-form";
@@ -16,6 +17,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Login} />
+      <Route path="/signup" component={Signup} />
       <ProtectedRoute path="/dashboard" component={Dashboard} />
       <ProtectedRoute path="/youth" component={YouthList} />
       <ProtectedRoute path="/youth/new" component={YouthForm} />

@@ -16,6 +16,24 @@ const setStoredData = (data: YouthProfile[]) => {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
 };
 
+export type Document = {
+  id: string;
+  name: string;
+  type: string;
+  size: string;
+  uploadedAt: string;
+};
+
+// Map of youth ID to documents
+const DOCUMENT_STORAGE_KEY = "buburay_documents";
+const getStoredDocuments = (): Record<string, Document[]> => {
+    const data = localStorage.getItem(DOCUMENT_STORAGE_KEY);
+    return data ? JSON.parse(data) : {};
+}
+const setStoredDocuments = (data: Record<string, Document[]>) => {
+    localStorage.setItem(DOCUMENT_STORAGE_KEY, JSON.stringify(data));
+}
+
 export const api = {
   getYouths: async (): Promise<YouthProfile[]> => {
     // Simulate network delay
@@ -58,4 +76,36 @@ export const api = {
     const data = getStoredData();
     setStoredData(data.filter((p) => p.id !== id));
   },
+
+  getDocuments: async (youthId: string): Promise<Document[]> => {
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    const docs = getStoredDocuments();
+    return docs[youthId] || [];
+  },
+
+  uploadDocument: async (youthId: string, file: { name: string, type: string, size: number }): Promise<Document> => {
+     await new Promise((resolve) => setTimeout(resolve, 1000));
+     const docs = getStoredDocuments();
+     const newDoc: Document = {
+         id: Math.random().toString(36).substr(2, 9),
+         name: file.name,
+         type: file.type,
+         size: (file.size / 1024).toFixed(2) + " KB",
+         uploadedAt: new Date().toISOString()
+     };
+     
+     if (!docs[youthId]) docs[youthId] = [];
+     docs[youthId].push(newDoc);
+     setStoredDocuments(docs);
+     return newDoc;
+  },
+
+  deleteDocument: async (youthId: string, docId: string): Promise<void> => {
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      const docs = getStoredDocuments();
+      if (docs[youthId]) {
+          docs[youthId] = docs[youthId].filter(d => d.id !== docId);
+          setStoredDocuments(docs);
+      }
+  }
 };

@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Loader2 } from "lucide-react";
+import { Link } from "wouter";
 import loginHero from "@/assets/login-hero.png";
 
 export default function Login() {
@@ -64,7 +65,7 @@ export default function Login() {
 
           <Card className="border-none shadow-xl bg-card">
             <CardHeader className="space-y-1">
-              <CardTitle className="text-2xl font-bold">Admin Login</CardTitle>
+              <CardTitle className="text-2xl font-bold">Sign In</CardTitle>
               <CardDescription>
                 Enter your credentials to access the dashboard
               </CardDescription>
@@ -114,8 +115,9 @@ export default function Login() {
                   )}
                 </Button>
                 
-                <div className="text-center text-sm text-muted-foreground mt-4">
+                <div className="text-center text-sm text-muted-foreground mt-4 space-y-2">
                     <p>Demo Credentials: admin / admin123</p>
+                    <p>Don't have an account? <Link href="/signup" className="text-primary hover:underline">Sign up</Link></p>
                 </div>
               </form>
             </CardContent>
